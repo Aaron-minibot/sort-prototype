@@ -43,8 +43,6 @@ jobs:
             --export-release "Web" build/web/index.html
           ls -la build/web
 
-      - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
