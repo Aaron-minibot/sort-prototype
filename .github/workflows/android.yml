@@ -41,6 +41,9 @@ jobs:
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
           echo "Android SDK: $SDK"
           ls "$SDK/build-tools" || true
+          ls "$SDK/platforms" || true
+          PLAT=$(ls "$SDK/platforms" | grep -o "[0-9][0-9]*" | sort -n | tail -1)
+          echo "PLAT=$PLAT" >> "$GITHUB_ENV"
           JAVA_BIN="$(dirname "$(readlink -f "$(which javac)")")/.."
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" \
@@ -61,6 +64,8 @@ jobs:
       - name: Export debug APK
         run: |
           set -e
+          sed -i "s/^gradle_build\/min_sdk=\"\"/gradle_build\/min_sdk=\"24\"/; s/^gradle_build\/target_sdk=\"\"/gradle_build\/target_sdk=\"$PLAT\"/" export_presets.cfg
+          grep -E "min_sdk|target_sdk" export_presets.cfg
           echo "ANDROID_HOME=${ANDROID_HOME:-unset} JAVA_HOME=${JAVA_HOME:-unset}"
           echo "--- build-tools:"; ls "${ANDROID_HOME}/build-tools" || true
           echo "--- templates:"; ls "$HOME/.local/share/godot/export_templates/4.4.1.stable" | head -40
