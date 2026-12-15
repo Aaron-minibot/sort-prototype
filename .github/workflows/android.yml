@@ -52,7 +52,7 @@ jobs:
 
           [resource]
           export/android/android_sdk_path = "$SDK"
-          export/android/java_sdk_path = "$JAVA_BIN"
+          export/android/java_sdk_path = "$JAVA_HOME"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
