@@ -61,9 +61,14 @@ jobs:
       - name: Export debug APK
         run: |
           set -e
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset} JAVA_HOME=${JAVA_HOME:-unset}"
+          echo "--- build-tools:"; ls "${ANDROID_HOME}/build-tools" || true
+          echo "--- templates:"; ls "$HOME/.local/share/godot/export_templates/4.4.1.stable" | head -40
+          echo "--- editor settings:"; cat "$HOME/.config/godot/editor_settings-4.4.tres"
           mkdir -p build
-          "$HOME/godot/Godot_v4.4.1-stable_linux.x86_64" --headless --path . \
-            --export-debug "Android" build/sort-prototype.apk
+          "$HOME/godot/Godot_v4.4.1-stable_linux.x86_64" --headless --verbose --path . \
+            --export-debug "Android" build/sort-prototype.apk || true
+          test -f build/sort-prototype.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
